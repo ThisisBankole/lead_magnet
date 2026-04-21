@@ -1,0 +1,44 @@
+version: '3.8'
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: devops/Dockerfile
+      target: backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/app.db
+      - CONVERTKIT_API_KEY=${CONVERTKIT_API_KEY:-}
+      - CONVERTKIT_FORM_ID=${CONVERTKIT_FORM_ID:-}
+    volumes:
+      - db_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 8
+      start_period: 45s
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: devops/Dockerfile
+      target: frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://backend:8000
+      - CONVERTKIT_API_KEY=${CONVERTKIT_API_KEY:-}
+      - CONVERTKIT_FORM_ID=${CONVERTKIT_FORM_ID:-}
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8501/ || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 8
+      start_period: 45s
+
+volumes:
+  db_data:

@@ -1,0 +1,59 @@
+{
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/calculate",
+      "request_fields": {
+        "active_clients": "int",
+        "documents_per_client": "int",
+        "followup_emails_per_client": "int",
+        "request_method": "str",
+        "missing_doc_visibility": "str",
+        "confirmation_when_received": "str",
+        "email_threads_per_client": "str",
+        "incorrect_files_frequency": "str",
+        "status_update_requests": "str",
+        "single_place_visibility": "str"
+      },
+      "response_fields": {
+        "result_segment": "str",
+        "result_score": "float",
+        "raw_points": "int",
+        "monthly_burden": "int",
+        "baseline_burden": "int",
+        "multipliers": "dict",
+        "highlights": "list",
+        "friction_breakdown": "dict"
+      },
+      "result_segment_field": "result_segment",
+      "result_score_field": "result_score"
+    },
+    {
+      "method": "POST",
+      "path": "/leads",
+      "request_fields": {
+        "email": "str",
+        "first_name": "str",
+        "result_segment": "str",
+        "result_score": "float|null",
+        "result_payload": "dict"
+      },
+      "response_fields": {
+        "success": "bool",
+        "error": "str|null"
+      },
+      "result_segment_field": null,
+      "result_score_field": null
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "request_fields": {},
+      "response_fields": {
+        "status": "str"
+      },
+      "result_segment_field": null,
+      "result_score_field": null
+    }
+  ]
+}
